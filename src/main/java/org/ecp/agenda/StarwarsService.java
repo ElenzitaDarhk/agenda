@@ -12,6 +12,8 @@ import jakarta.ws.rs.core.MediaType;
 @RegisterRestClient(baseUri = "https://swapi.info/api/")
 public interface StarwarsService {
 
+    public static final String FALLBACK = "{\"error\":\"Service unavailable\"}";
+
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     @Path("starships")
@@ -26,6 +28,6 @@ public interface StarwarsService {
     String getStarships();
 
     default String getStarshipsFallback() {
-        return "{\"error\": \"Service unavailable\"}";
+        return FALLBACK;
     }
 }
